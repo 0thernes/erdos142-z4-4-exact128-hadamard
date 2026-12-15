@@ -1,0 +1,21 @@
+{
+  "schema_version": "palomar-comparator-0.4",
+  "package": "Z4Cap128",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "challenge": "lean/Challenge.lean",
+  "solution": "lean/Solution.lean",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbid_sorry": true,
+  "forbid_native_decide": true,
+  "forbid_custom_axioms": true,
+  "targets": [
+    "Z4Cap128.Challenge.is4APFree_iff_fiber_diff_target",
+    "Z4Cap128.Challenge.alpha4_Z4_4_exact_128_target",
+    "Z4Cap128.Challenge.hadamard_halfcube_bound_target",
+    "Z4Cap128.Challenge.no_full_halfcube_n_ge_6_target"
+  ]
+}

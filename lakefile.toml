@@ -1,0 +1,7 @@
+name = "Z4Cap128"
+version = "1.0.0"
+defaultTargets = ["Z4Cap128"]
+
+[[lean_lib]]
+name = "Z4Cap128"
+moreLeanArgs = ["-DautoImplicit=false"]

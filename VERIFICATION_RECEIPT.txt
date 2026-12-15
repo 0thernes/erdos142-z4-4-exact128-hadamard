@@ -1,0 +1,29 @@
+=== MULTI-KERNEL VERIFICATION RECEIPT: Z4Cap128 ===
+Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\05_z4_4_exact128_and_hadamard_collapse
+Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+[PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.93s)
+'Z4Cap128.is4APFree_iff_fiber_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.vp128_pairwise_compat' depends on axioms: [propext]
+'Z4Cap128.S128_is4APFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.S128_card_eq_128' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.avoids_nonzero_card_le_8' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.avoids_triangle_card_le_4' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.clebsch_indep_le_5' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.avoids_clebsch_basis_card_le_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.f2_4_card_ge_6_halfcube_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.gl4_two_transitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.dfs13_init_false' depends on axioms: [propext]
+'Z4Cap128.no_13_halfcubes_on_1_to_13' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.alpha4_Z4_4_le_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.alpha4_Z4_4_exact_128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.f2_identity_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.hadamard_halfcube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.sq_succ_lt_two_pow' depends on axioms: [propext, Quot.sound]
+'Z4Cap128.no_full_halfcube_n_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+[PASS] Palomar lean/Solution.lean (-DwarningAsError=true): exit=0 (0.97s)
+[PASS] leanchecker --fresh Z4Cap128: exit=0 (53.53s)
+[PASS] leanexport (15,885,783 B in 1.78s) -> nanoda_bin 0.4.19 (Rust kernel, permitted=['propext', 'Classical.choice', 'Quot.sound']): exit=0 (10.06s)
+       nanoda output: Checked 3280 declarations with no typechecker errors, 1 pretty printer errors: [
+    "Unable to print axioms",
+]
+[PASS] Live negative tamper test: REJECTED as expected (exit=1, 0.91s): _tamper_audit_tmp.lean:3:2: error: Tactic `decide` proved that the proposition
