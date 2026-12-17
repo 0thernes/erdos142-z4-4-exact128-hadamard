@@ -2,7 +2,9 @@ cff-version: 1.2.0
 message: "If you use this formalization or preprint, please cite it as below."
 type: software
 title: "Exact Closure of alpha_4((Z/4Z)^4) = 128 via Clebsch Rigidity and Universal Hadamard-Rank Half-Cube Collapse for All n >= 6"
-version: "1.0.0"
+version: "1.0.1"
+commit: "eb82663522b196bd405c1bba567dc22cb70f5b89"
+doi: "10.5281/zenodo.25241446"
 date-released: "2026-12-15"
 authors:
   - family-names: "Donahue"
