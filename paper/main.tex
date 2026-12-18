@@ -55,8 +55,8 @@ algebraic obstruction to full half-density half-cube caps in all dimensions $n \
 
   \item \textbf{Exact Closure $\alpha_4((\Z/4\Z)^4) = 128$ (Theorem~\ref{thm:exact128}):}
   We construct an explicit $128$-element $4$-AP-free subset $S_{128} \subseteq (\Z/4\Z)^4$
-  built from $16$ pairwise compatible half-cube fibers of size~$8$, surpassing the prior lower
-  bound~$120$ by $+8$ and attaining exact half density $4^4/2 = 128$. Combining a
+  built from $16$ pairwise compatible half-cube fibers of size~$8$, attaining exact half density
+  $4^4/2 = 128$. Combining a
   kernel-proved \emph{Clebsch Graph Rigidity} theorem in $\F_2^4$
   (every subset $A \subseteq \F_2^4$ of size $|A| \ge 6$ avoiding a set $B$ of nonzero differences
   admits a single separating normal $v \in \F_2^4 \setminus \{0\}$ with $\langle v, d \rangle = 1$
@@ -95,10 +95,9 @@ and slice rank~\cite{Pach2017}, the exact $4$-AP cap problem in $(\Z/4\Z)^n$ exh
 strikingly different arithmetic mechanism driven by $2$-adic carry interaction between parity bits
 and high bits.
 
-Prior computational records for $(\Z/4\Z)^4$ left the exact value of $\alpha_4((\Z/4\Z)^4)$ open
-within the interval $[120, 135]$, while the asymptotic behavior of half-density half-cube
-constructions in $(\Z/4\Z)^n$ remained uncharacterized. In this paper we close
-$\alpha_4((\Z/4\Z)^4) = 128$ completely inside the Lean~4.35.0 kernel and prove that the
+Elsholtz and Pach~\cite[Lemma~5.2 and Theorem~3.5]{EP2019} gave the fiber criterion
+and determined $\alpha_4((\Z/4\Z)^4)=128$. Here we verify this value
+completely inside the Lean~4.35.0 kernel and prove that the
 half-cube architecture collapses algebraically at $n \ge 6$ via an explicit $\F_2$ Hadamard-rank
 obstruction.
 
@@ -114,7 +113,7 @@ and its $\F_2^n$ difference set $D(F_p) := \{ q_1 \oplus q_2 : q_1, q_2 \in F_p 
 
 \begin{theorem}[Exact Fiber-Difference Equivalence]\label{thm:fiber}
 (\id{is4APFree_iff_fiber_diff}) For every $n \ge 1$ and every subset $S \subseteq (\Z/4\Z)^n$, $S$ contains no nontrivial $4$-AP
-$(a, a+d, a+2d, a+3d)$ with $d \neq 0$ if and only if for all distinct parity vectors
+$(a, a+d, a+2d, a+3d)$ with $2d \neq 0$ if and only if for all distinct parity vectors
 $p_1 \neq p_2 \in \F_2^n$,
 \[
   \neg\bigl(p_1 \oplus p_2 \in D(F_{p_1}) \;\wedge\; p_1 \oplus p_2 \in D(F_{p_2})\bigr).
@@ -122,7 +121,9 @@ $p_1 \neq p_2 \in \F_2^n$,
 \end{theorem}
 
 \begin{proof}[Proof idea]
-Let $(a, a+d, a+2d, a+3d)$ be any $4$-AP in $(\Z/4\Z)^n$ with $d \neq 0$. Note that
+Let $(a, a+d, a+2d, a+3d)$ be any $4$-AP in $(\Z/4\Z)^n$ with $2d \neq 0$.
+This condition is necessary because $d=2$ in $\Z/4\Z$ gives $(0,2,0,2)$
+inside $\{0,2\}$, which has only one nonempty parity fiber. Note that
 $a$ and $a+2d$ share the same parity $p_1 = \mathrm{parity}(a)$, while $a+d$ and $a+3d$ share
 the parity $p_2 = \mathrm{parity}(a+d) = p_1 \oplus \mathrm{parity}(d)$. Crucially, in
 $\Z/4\Z$, adding $2d$ shifts the high bit by exactly $\mathrm{parity}(d) = p_1 \oplus p_2$
@@ -331,6 +332,76 @@ $n \ge 6$ & $2^n$ & $(n+1)^2 < 2^n$ & \textbf{No (all $n \ge 6$)} & \textbf{Lean
 
 \FloatBarrier
 
+\subsection{From missing differences to a density bound}
+
+The rank bound also applies when the fibers have no prescribed shape.
+The following argument and finite check are separate from the Lean formalization.
+
+\begin{proposition}
+Let $n\ge 2$, $N=2^n$ and let $L$ be the largest odd integer at most $n+1$.
+Every $4$-AP-free set $S\subseteq(\Z/4\Z)^n$ satisfies
+\[
+  \frac{|S|}{4^n}\le \frac12-\frac{1}{2L}
+       +\frac{\min\{N,(n+1)^2\}}{2LN}+\frac{1}{2N}.
+\]
+\end{proposition}
+
+\begin{proof}
+For each fiber $F_p$, put $B_p=\F_2^n\setminus(D(F_p)\cup\{0\})$.
+If no linear form takes the value $1$ throughout $B_p$, some odd subset
+sums to zero. Indeed, otherwise assigning $1$ to every generator respects
+all relations and extends linearly. A shortest such odd subset is a circuit,
+since removing any proper even dependence would shorten it. Its length
+$\ell$ is therefore at most $L$. The successive partial sums form a simple
+odd cycle, and each translate meets $F_p$ in at most $(\ell-1)/2$ vertices.
+Counting over all $N$ translations gives
+$\ell|F_p|\le N(\ell-1)/2$.
+
+Consequently every fiber larger than $N(L-1)/(2L)$ has a separating normal
+(choose any nonzero normal if $B_p$ is empty). Theorem~\ref{thm:fiber}
+makes these normals pairwise compatible, so Theorem~\ref{thm:hadamard}
+allows at most $\min\{N,(n+1)^2\}$ such fibers. Each contributes at most
+$N/(2L)$ above the threshold up to size $N/2$. At most one fiber exceeds
+$N/2$, since it then realizes every difference. Allowing another $N/2$
+for this fiber and dividing by $N^2$ gives the bound.
+\end{proof}
+
+\begin{corollary}[Dimension five]\label{cor:five}
+$\alpha_4((\Z/4\Z)^5)\le 476$.
+\end{corollary}
+
+\begin{proof}
+The displayed estimate alone gives $528$. We can do better because a circuit of length
+$3$ or $5$ restricts the fiber on each coset of its span to at most one
+point out of four or five out of sixteen, respectively, by the triangle
+and Clebsch arguments above. Thus every fiber of size at least $11$ has
+a separating normal. Call these fibers heavy and the rest light.
+
+In $\F_2^4$, at most $11$ distinct nonzero points $q$ can carry compatible
+normals $v_q$ subject to $v_q\cdot q=1$. To check this, retain any $12$
+points. Up to a change of basis, the omitted nonzero triple is either
+$\{1,2,3\}$ or $\{1,2,4\}$ in binary notation, according as it is dependent
+or independent. In each case \id{scripts/verify_fiber_bound.py} exhausts
+the eight choices per point by deleting $v_r$ with $v_r\cdot q=1$ whenever
+$v_q\cdot r=1$. Neither search has a solution.
+
+If one fiber exceeds $16$, translate its index to zero. It realizes every
+difference, so every other heavy fiber $F_q$ must avoid $q$, giving $v_q\cdot q=1$. Restricting the forms to each of the
+$31$ linear hyperplanes gives at most $11$ such indices per hyperplane.
+Each occurs in $15$ hyperplanes, so there are at most
+$\lfloor31\cdot11/15\rfloor=22$, giving $|S|\le32+22\cdot16+9\cdot10=474$.
+
+Otherwise each heavy $p$ determines a distinct affine hyperplane
+$H_p=p+\ker v_p$, since coincident hyperplanes would violate compatibility.
+For each other heavy $q\in H_p$ we have $v_q\cdot(q+p)=1$. Translating by
+$p$ and restricting to $\ker v_p$ therefore leaves at most $11$ such $q$.
+Hence $H_p$ contains at least four light indices. With at most five light indices
+there would be at least $27$ such hyperplanes, giving at least
+$27\binom43$ incidences with light triples. Each triple spans an
+affine plane lying in exactly seven hyperplanes, giving at most
+$7\binom53$ incidences, a contradiction. Thus $|S|\le26\cdot16+6\cdot10=476$.
+\end{proof}
+
 \section{Lean~4 Verification Architecture and Independent Oracles}\label{sec:verify}
 
 The formalization compiles cleanly in standalone, zero-Mathlib Lean~4.35.0
@@ -383,6 +454,11 @@ Ann.\ of Math.\ (2) \textbf{185} (2017), no.~1, 331--337.
 J.~S.~Ellenberg and D.~Gijswijt,
 \emph{On large subsets of $\mathbb{F}_q^n$ with no three-term arithmetic progression},
 Ann.\ of Math.\ (2) \textbf{185} (2017), no.~1, 339--343.
+
+\bibitem{EP2019}
+C.~Elsholtz and P.~P.~Pach,
+\emph{Caps and progression-free sets in $\Z_m^n$},
+\href{https://arxiv.org/abs/1903.08266}{arXiv:1903.08266} (2019).
 
 \bibitem{Erdos1974}
 P.~Erd\H{o}s,
