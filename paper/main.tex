@@ -30,10 +30,10 @@ Universal Hadamard-Rank Half-Cube Collapse for All $n \ge 6$}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\email{0\_0@0thernes.art}
+\hypersetup{pdftitle={Four distinct terms in powers of Z/4Z and the Hadamard rank bound},pdfauthor={Alexander Stephen Donahue}}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 15, 2026}
+\date{December 15, 2026. Revised December 20, 2026}
 
 \subjclass[2020]{Primary 11B25; Secondary 05B25, 05D05, 15A03, 68V20}
 \keywords{Erd\H{o}s Problem \#142, four-term arithmetic progressions, cyclic groups $(\mathbb{Z}/4\mathbb{Z})^n$, Clebsch graph, Hadamard matrix rank, Lean 4 formalization}
@@ -72,14 +72,13 @@ algebraic obstruction to full half-density half-cube caps in all dimensions $n \
   $m \le (n+1)^2$ unconditionally inside Lean~4
   (\texttt{hadamard\_halfcube\_bound}). Since $(n+1)^2 < 2^n$ for every $n \ge 6$, no full
   $2^n$-half-cube configuration of exact half density $4^n/2$ exists in $(\Z/4\Z)^n$ for any
-  $n \ge 6$ (\texttt{no\_full\_halfcube\_n\_ge\_6}). An external CaDiCaL SAT/UNSAT probe further
-  refutes $32$ compatible half-cubes at $n = 5$, establishing $n = 4$ as the largest dimension
-  admitting a full half-density half-cube cap.
+  $n \ge 6$ (\texttt{no\_full\_halfcube\_n\_ge\_6}). The separate argument in
+  Corollary~\ref{cor:five} bounds the five-dimensional cap size by $476$,
+  excluding a half-density cap of size $512$.
 \end{enumerate}
 
 \noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
-\emph{open}; this work resolves finite-group $4$-AP cap structure in $(\Z/4\Z)^n$ rather than
-asymptotic bounds on $r_k(N)$ over $\Z$.
+\emph{open}. We study finite groups and require four pairwise distinct terms.
 \end{abstract}
 
 \maketitle
@@ -324,7 +323,7 @@ $n = 1$ & $2$ & $4$ & Yes (size $2$) & Trivial \\
 $n = 2$ & $4$ & $9$ & Yes (size $8$) & Elementary \\
 $n = 3$ & $8$ & $16$ & Yes (size $32$) & Elementary \\
 $n = 4$ & $16$ & $25$ & \textbf{Yes ($\alpha_4 = 128$)} & \textbf{Lean~4} (\id{alpha4_Z4_4_exact_128}) \\
-$n = 5$ & $32$ & $36$ & \textbf{No} (UNSAT) & External CaDiCaL ($80.40\text{ s}$) \\
+$n = 5$ & $32$ & $36$ & \textbf{No} ($476<512$) & Corollary~\ref{cor:five} and finite search \\
 $n \ge 6$ & $2^n$ & $(n+1)^2 < 2^n$ & \textbf{No (all $n \ge 6$)} & \textbf{Lean~4} (\id{no_full_halfcube_n_ge_6}) \\
 \bottomrule
 \end{tabular}
@@ -336,6 +335,10 @@ $n \ge 6$ & $2^n$ & $(n+1)^2 < 2^n$ & \textbf{No (all $n \ge 6$)} & \textbf{Lean
 
 The rank bound also applies when the fibers have no prescribed shape.
 The following argument and finite check are separate from the Lean formalization.
+We credit \href{https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1}{ahrazzle,
+contribution~\#1} for the density argument and the correction to
+the distinct-term condition. In the initial PDF, $d\ne0$ alone would allow
+$(0,2,0,2)$ modulo four. The required condition is $2d\ne0$.
 
 \begin{proposition}
 Let $n\ge 2$, $N=2^n$ and let $L$ be the largest odd integer at most $n+1$.
@@ -423,9 +426,10 @@ Our independent Python oracle (\id{scripts/verify_z4_cap128_oracle.py}) further 
   $4$-APs in $(\Z/4\Z)^4$;
   \item Exhaustive scan of all $65{,}536$ subsets of $\F_2^4$ matching the exact Pareto frontier
   $\{16:1,\, 8:15,\, 5:168,\, 4:35,\, 2:15,\, 1:1\}$;
-  \item Independent CaDiCaL UNSAT ($0.406\text{ s}$) and \texttt{drat-trim}
-  (\texttt{s VERIFIED}, $0.299\text{ s}$) confirmation of the $13$-half-cube obstruction, plus
-  CaDiCaL UNSAT ($80.40\text{ s}$) ruling out $32$ compatible half-cubes at $n = 5$.
+  \item a CaDiCaL refutation and \texttt{drat-trim} check for the
+  $13$-half-cube obstruction in dimension four. The separate program
+  \id{scripts/verify_fiber_bound.py} checks the searches and incidences
+  in Corollary~\ref{cor:five}.
 \end{enumerate}
 
 \section{Honest Verification Boundaries and Disclosures}\label{sec:boundaries}
@@ -434,14 +438,13 @@ Our independent Python oracle (\id{scripts/verify_z4_cap128_oracle.py}) further 
   \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains \emph{open}. This work
   establishes exact finite-group structure in $(\Z/4\Z)^n$ and does not resolve asymptotic
   density bounds for $r_k(N)$ over $\Z$.
-  \item \textbf{Kernel vs.\ external boundary:} All $18$ theorems---including
-  $\alpha_4((\Z/4\Z)^4) = 128$ and $m \le (n+1)^2$ for all $n \ge 1$---are checked inside the
-  Lean~4.35.0 kernel and Rust kernel \texttt{nanoda\_bin}. The $n = 5$ refutation of $32$
-  half-cubes is externally verified via CaDiCaL SAT/UNSAT (not replayed inside Lean) and is
-  explicitly labeled as external in Table~\ref{tab:dim_collapse}.
+  \item The Lean verification covers the $18$ named statements, including
+  $\alpha_4((\Z/4\Z)^4)=128$ and the bound $m\le(n+1)^2$.
+  The archived secondary kernel receipt describes its own revision.
+  The dimension-five bound uses a written proof and Python computations.
   \item \textbf{AI-assistance disclosure:} AI-assisted mathematical exploration, Lean~4 proof
   engineering, and AMS-\LaTeX{} typesetting were carried out under the direction and verification
-  oversight of the author. Every formal claim is independently machine-checked.
+  oversight of the author. The checked declarations are listed in the repository.
 \end{itemize}
 
 \begin{thebibliography}{9}

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased revision of 20 December 2026
+
+- Publish the paper with the four-distinct-term condition and the [density argument contributed by ahrazzle](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1). Keep both archived dist artifacts unchanged.
+- Separate the written upper bound of 476 from the Lean proof of the exact dimension-four result. Check the two finite searches and compare all 18 printed Lean dependency reports in CI.
+- Resolve the dimension-four oracle tools through the environment, reject disabled assertions and require both a successful proof checker exit and its verification marker.
+
 ## [1.0.1] - 2026-12-15
 
 The release aligned the license text with the standard Apache 2.0 license.

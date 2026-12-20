@@ -7,7 +7,7 @@ Verifies:
   2. Exhaustive Pareto frontier of all 65,536 subsets of F_2^4 (confirming zero Pareto-maximal sets
      at sizes 6, 7, 9..15 and exact Clebsch-5 count = 168);
   3. Independent CaDiCaL + drat-trim 's VERIFIED' UNSAT proof of no 13 compatible half-cubes on {1..13};
-  4. Exact F_2 Hadamard-rank check A * A^T = I_16 with rank_F2(A) = 5 <= 4 + 1 on S128.
+  4. Exact F_2 Hadamard-rank check Hadamard product of A and A^T equals I_16 with rank_F2(A) = 5 <= 4 + 1 on S128.
 """
 import os
 import subprocess
@@ -15,8 +15,10 @@ import sys
 import tempfile
 import time
 
-CADICAL = r"C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin\cadical.exe"
-DRAT_TRIM = r"L:\Erdos 142\07_Scripts_Logs_and_Tooling\Toolchain_Helpers\e142-upper-replay-tools\drat-trim.exe"
+if not __debug__:
+    raise RuntimeError("Run without -O or -OO. The oracle requires assertions.")
+CADICAL = os.environ.get("CADICAL", "cadical")
+DRAT_TRIM = os.environ.get("DRAT_TRIM", "drat-trim")
 
 VP128 = [11, 11, 5, 5, 7, 7, 1, 1, 3, 3, 9, 9, 13, 13, 15, 15]
 
@@ -51,7 +53,9 @@ def verify_witness_128():
                 if p0 in S and p1 in S and p2 in S and p3 in S:
                     violations += 1
     assert violations == 0, f"Found {violations} 4-AP violations!"
-    # Note: each unordered 4-AP {a, a+d, a+2d, a+3d} has 4 orientations in (Z/4Z)^4 (d and -d from a or a+2d? Actually {a,a+d,a+2d,a+3d} has 2 starts a and a+3d? Wait: a+2d has diff d -> {a+2d,a+3d,a,a+d}! So 4 starts x 2 signs = 8 ordered 4-tuples per unordered 4-set!)
+    # Each coset has four starting points and two generators of order four.
+    if total_4aps != 256 * (256 - 16) or total_4aps // 8 != 7680:
+        raise ValueError("Incorrect enumeration of distinct progressions")
     print(f"[PASS] S128 brute-force: |S128| = {len(S)}, ordered 4-APs checked = {total_4aps}, unordered = {total_4aps // 8}, violations = 0")
 
 
@@ -115,10 +119,7 @@ def verify_f2_4_pareto():
 
 
 def verify_hadamard_rank():
-    # Build 16x16 F_2 matrix A[i][j] = 1 iff i == j or dot4(VP128[i], i ^ j) == 1?
-    # Recall HadamardCollapse: A[i][j] = <v_i, p_i ^ p_j> + 1 (mod 2) = 1 iff <v_i, p_i ^ p_j> == 0!
-    # Wait: diagonal i=j has <v_i, 0> = 0 -> A[i][i] = 1!
-    # Off-diagonal i != j has <v_i, i^j> = 1 OR <v_j, i^j> = 1 -> A[i][j] * A[j][i] = 0!
+    # A has ones on its diagonal. For i != j, A[i,j] and A[j,i] cannot both be one.
     A = [[1 ^ dot4(VP128[i], i ^ j) for j in range(16)] for i in range(16)]
     for i in range(16):
         assert A[i][i] == 1
@@ -136,7 +137,7 @@ def verify_hadamard_rank():
             basis.append(x)
             basis.sort(reverse=True)
     rk = len(basis)
-    assert rk <= 5, f"Rank {rk} exceeded n+1 = 5!"
+    assert rk == 5, f"Expected rank five for this witness, got {rk}"
     print(f"[PASS] S128 Hadamard matrix A o A^T = I_16 verified: rank_F2(A) = {rk} <= n+1 = 5")
 
 
@@ -185,7 +186,8 @@ def verify_unsat_13_drat():
             capture_output=True, text=True
         )
         t_drat = time.time() - t1
-        assert "s VERIFIED" in p_drat.stdout, f"drat-trim failed: {p_drat.stdout}"
+        if p_drat.returncode != 0 or "s VERIFIED" not in {line.strip() for line in p_drat.stdout.splitlines()}:
+            raise RuntimeError(f"drat-trim failed ({p_drat.returncode}): {p_drat.stdout[-400:]}")
         print(f"[PASS] Independent SAT+DRAT check (13 half-cubes on {{1..13}}): CaDiCaL UNSAT in {t_sat:.3f}s, drat-trim s VERIFIED in {t_drat:.3f}s")
 
 

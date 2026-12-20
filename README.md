@@ -8,7 +8,28 @@
 
 ---
 
-## 5-Second Axiom & Verification Audit
+## Revised paper and correction
+
+[Current six-page PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Reproduction](REPLICATION.md) · [Verification scope](CLAIMS.md)
+
+A four-term progression in this paper has four distinct terms. In powers of
+$\mathbb{Z}/4\mathbb{Z}$ this means $2d\ne0$. The earlier printed condition
+$d\ne0$ in Theorem 2.1 also admits $(0,2,0,2)$ modulo four. The Lean
+predicate already required a nonzero parity step.
+
+[ahrazzle's contribution](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1)
+corrected the condition and added the density argument in Section 5.1.
+Corollary 5.5 gives the upper bound **476 in dimension five** by a written
+argument with [finite checks](scripts/verify_fiber_bound.py). The Lean results
+include the **exact value 128 in dimension four** and the Hadamard-rank bound.
+The dimension-five argument lies outside the 18 Lean reports.
+
+Use the full Git commit for the revised paper. The PDF and submission source
+under [dist](dist) belong to the earlier edition and retain the old wording.
+The software citation records the archived version. No timestamp from that
+version authenticates this new edition.
+
+## Lean replay
 
 Run:
 ```bash
@@ -37,7 +58,7 @@ Verbatim `#print axioms` output (`Z4Cap128/VerifyAxioms.lean`):
 'Z4Cap128.no_full_halfcube_n_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-See `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker --fresh`, `nanoda_bin` Rust kernel, and live negative tamper test) logs.
+See the historical `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker --fresh`, `nanoda_bin` Rust kernel, and live negative tamper test) logs.
 
 ---
 
@@ -45,7 +66,7 @@ See `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker -
 
 - **Lean 4.35.0 Library:** `Z4Cap128.lean` and `Z4Cap128/*.lean` (zero `sorry`, zero `native_decide`, zero custom axioms)
 - **Palomar v0.4 Targets:** `lean/Challenge.lean`, `lean/Solution.lean`, `formalization.yaml`, `comparator.json`, `STATEMENT_FIDELITY.md`
-- **White Paper:** `paper/main.tex` · Frozen PDF: `dist/Donahue_2026_z4_4_exact128_hadamard.pdf` · arXiv Tarball: `dist/arxiv_submission.tar.gz`
+- [Revised manuscript](paper/main.pdf) and [source](paper/main.tex) with the distinct-term correction. The historical dist files predate the revision.
 - **Build Standard v1.2.0 Metadata:** `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `LICENSE` (Apache-2.0), `LICENSE-DOCS` (CC-BY-4.0), `VERSION`, `CHANGELOG.md`, `CHECKSUMS.sha256`
 
 ## Licensing

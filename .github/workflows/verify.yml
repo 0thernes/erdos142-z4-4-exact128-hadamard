@@ -6,11 +6,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
 
       - name: Install elan and Lean 4.35.0
         run: |
@@ -20,7 +25,23 @@ jobs:
 
       - name: Build and verify Lean 4.35.0 proofs (zero Mathlib)
         run: |
-          lake build && lake env lean -DwarningAsError=true Z4Cap128/VerifyAxioms.lean && lake env lean -DwarningAsError=true lean/Solution.lean && lake env leanchecker --fresh Z4Cap128
+          set -euo pipefail
+          lake build
+          lake env lean -DwarningAsError=true Z4Cap128/VerifyAxioms.lean > "$RUNNER_TEMP/axioms.txt"
+          test "$(wc -l < "$RUNNER_TEMP/axioms.txt")" -eq 18
+          diff -u axioms.txt "$RUNNER_TEMP/axioms.txt"
+          lake env lean -DwarningAsError=true lean/Solution.lean
+          lake env leanchecker --fresh Z4Cap128
+
+      - name: Verify the dimension-five computations and reject optimized oracle mode
+        run: |
+          set -euo pipefail
+          python3 -I -B scripts/verify_fiber_bound.py
+          if python3 -I -B -O scripts/verify_z4_cap128_oracle.py 2>"$RUNNER_TEMP/guard.txt"; then
+            echo "Oracle accepted disabled assertions"
+            exit 1
+          fi
+          grep -F "oracle requires assertions" "$RUNNER_TEMP/guard.txt"
 
       - name: Verify Lean source hygiene (zero sorry/admit/native_decide/custom axiom)
         run: |
@@ -37,7 +58,7 @@ jobs:
               for pat in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"\bbv_decide\b", r"^\s*axiom\b"]:
                   if re.search(pat, txt, re.MULTILINE):
                       bad.append((s, pat))
-          assert not bad, f"Forbidden tokens found: {bad}"
+          if bad: raise SystemExit(f"Forbidden tokens found: {bad}")
           print("Hygiene check passed: zero sorry/admit/native_decide/custom axiom.")
           PY
 

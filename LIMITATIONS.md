@@ -1,7 +1,9 @@
 # Honest Verification Boundaries & Limitations — `Z4Cap128`
 
 - Erdős Problem #142 itself remains OPEN; this package closes alpha_4((Z/4Z)^4) = 128 and half-cube structure in (Z/4Z)^n rather than asymptotic bounds on r_k(N) over Z.
-- All 18 audited theorems (including both bounds of alpha_4((Z/4Z)^4) = 128 and m <= (n+1)^2 for all n >= 1) are checked inside Lean 4.35.0 and Rust kernel nanoda_bin; the n = 5 refutation of 32 compatible half-cubes is externally verified via CaDiCaL SAT/UNSAT (80.40s).
+- The current Lean replay covers the 18 named statements. The additional Rust kernel receipt applies to the historical edition.
+- The written dimension-five argument uses two small searches and explicit incidence counts. The 13-half-cube SAT check concerns dimension four. The earlier 80.40-second SAT observation in dimension five is historical and is not needed for the present proof.
+- The archived PDF and submission tarball give the old wording of Theorem 2.1. Use [the corrected paper](paper/main.pdf) for the four-distinct-term hypothesis and dimension-five upper bound.
 - Preprint status: not peer reviewed.
 
 ## AI-Assistance Disclosure
