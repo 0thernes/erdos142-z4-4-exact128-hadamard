@@ -3,7 +3,7 @@
 Independent Computational Oracle for Pillar 5:
   Exact Closure alpha_4((Z/4Z)^4) = 128 & Universal Hadamard-Rank Half-Cube Collapse.
 Verifies:
-  1. Explicit 128-element 4-AP-free witness S128 by brute-force over all 256^2 pairs / 7,680 4-APs;
+  1. Explicit 128-element 4-AP-free witness S128 by brute-force over all 256^2 pairs, with 61,440 ordered progressions (7,680 sets);
   2. Exhaustive Pareto frontier of all 65,536 subsets of F_2^4 (confirming zero Pareto-maximal sets
      at sizes 6, 7, 9..15 and exact Clebsch-5 count = 168);
   3. Independent CaDiCaL + drat-trim 's VERIFIED' UNSAT proof of no 13 compatible half-cubes on {1..13};
@@ -64,7 +64,9 @@ def verify_f2_4_pareto():
     # For every size k >= 6, check that A is dominated by some half-cube normal v != 0 with <v,d>=1 for all d in B(A).
     # Also count exact Pareto-maximal avoided-diff sets B!
     max_card_for_B = {}
-    for mask in range(1, 65536):
+    visited = 0
+    for mask in range(65536):
+        visited += 1
         c = mask.bit_count()
         # Compute diff mask: bit d is 1 iff d in A ^ A
         diff = 0
@@ -80,7 +82,7 @@ def verify_f2_4_pareto():
                 m2 ^= lb2
             m ^= lb
         avoid = 0xFFFE ^ diff  # nonzero avoided diffs (bits 1..15)
-        if c > max_card_for_B.get(avoid, 0):
+        if c > max_card_for_B.get(avoid, -1):
             max_card_for_B[avoid] = c
         if c >= 6:
             # Verify half-cube normal exists
@@ -99,6 +101,9 @@ def verify_f2_4_pareto():
                     ok = True
                     break
             assert ok, f"Counterexample to F_2^4 Clebsch Rigidity at mask={mask}, card={c}!"
+
+    if visited != 65536:
+        raise ValueError("Incomplete parity subset enumeration")
 
     # Filter to Pareto-maximal (avoid, card) pairs: no avoid' > avoid with card' >= card and no avoid' >= avoid with card' > card
     pareto = []
@@ -141,6 +146,13 @@ def verify_hadamard_rank():
     print(f"[PASS] S128 Hadamard matrix A o A^T = I_16 verified: rank_F2(A) = {rk} <= n+1 = 5")
 
 
+def verify_proof(result):
+    lines = (result.stdout + "\n" + result.stderr).splitlines()
+    status = [line.split() for line in lines if line.split()[:1] == ["s"]]
+    if result.returncode != 0 or status != [["s", "VERIFIED"]]:
+        raise ValueError(f"DRAT checker failed: {status}")
+
+
 def verify_unsat_13_drat():
     # Encode existence of 13 pairwise compatible half-cubes on {1..13} with <v_p, p> = 1 into CNF
     # Variables: x(p, v) for p in 1..13, v in 1..15 -> 13*15 = 195 vars
@@ -180,14 +192,15 @@ def verify_unsat_13_drat():
         )
         t_sat = time.time() - t0
         assert p_sat.returncode == 20, f"Expected UNSAT (20), got {p_sat.returncode}"
+        if not os.path.isfile(drat_path) or not os.path.getsize(drat_path):
+            raise ValueError("Missing or empty proof")
         t1 = time.time()
         p_drat = subprocess.run(
             [DRAT_TRIM, cnf_path, drat_path],
             capture_output=True, text=True
         )
         t_drat = time.time() - t1
-        if p_drat.returncode != 0 or "s VERIFIED" not in {line.strip() for line in p_drat.stdout.splitlines()}:
-            raise RuntimeError(f"drat-trim failed ({p_drat.returncode}): {p_drat.stdout[-400:]}")
+        verify_proof(p_drat)
         print(f"[PASS] Independent SAT+DRAT check (13 half-cubes on {{1..13}}): CaDiCaL UNSAT in {t_sat:.3f}s, drat-trim s VERIFIED in {t_drat:.3f}s")
 
 

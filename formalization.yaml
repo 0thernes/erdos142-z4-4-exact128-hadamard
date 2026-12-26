@@ -1,6 +1,6 @@
 schema_version: "palomar-0.4"
 id: "0thernes-erdos142-z4_4_exact128_hadamard"
-title: "Exact Closure of alpha_4((Z/4Z)^4) = 128 via Clebsch Rigidity and Universal Hadamard-Rank Half-Cube Collapse for All n >= 6"
+title: "Four distinct terms in powers of Z/4Z: bounds in dimensions four and five"
 author: "Alexander Stephen Donahue"
 orcid: "0009-0006-8168-9648"
 affiliation: "Independent Researcher, Spokane, Washington, USA"
@@ -17,7 +17,7 @@ target_theorems:
   - "Z4Cap128.Challenge.alpha4_Z4_4_exact_128_target"
   - "Z4Cap128.Challenge.hadamard_halfcube_bound_target"
   - "Z4Cap128.Challenge.no_full_halfcube_n_ge_6_target"
-paper_pdf: "dist/Donahue_2026_z4_4_exact128_hadamard.pdf"
-arxiv_tarball: "dist/arxiv_submission.tar.gz"
+paper_pdf: "paper/main.pdf"
+# The archived submission in dist/ predates the working paper.
 license_code: "Apache-2.0"
 license_docs: "CC-BY-4.0"

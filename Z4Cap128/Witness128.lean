@@ -1,7 +1,7 @@
 /-
   Z4Cap128.Witness128
-  Explicit 128-element 4-AP-free subset of (Z/4Z)^4 (shattering prior record 120 by +8).
-  Zero Mathlib, zero Classical.choice.
+  Explicit 128-element 4-AP-free subset of (Z/4Z)^4 (value known from Elsholtz and Pach).
+  No Mathlib. See VerifyAxioms.lean for dependencies by declaration.
 -/
 import Z4Cap128.FiberChar
 

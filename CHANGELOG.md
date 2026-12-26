@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased revision of 20 December 2026
+## Working paper, 26 December 2026
+
+- Give a dimension-five construction of size 424 and derive the upper bound 458 using missing directions, two Clebsch cosets and 85 affine cases. Add a separate SAT encoding, verified refutations, positive controls and formal numerical lemmas.
+- Credit Elsholtz and Pach for the known dimension-four value. Correct the coordinate change and remove a claim of sharpness for the general rank bound.
+- Check all 65,536 subsets including the empty set, reject inconsistent DRAT verdicts and validate complete solution types. Track current files separately from the earlier checksum list.
+
+## Previous revision of 20 December 2026
 
 - Publish the paper with the four-distinct-term condition and the [density argument contributed by ahrazzle](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1). Keep both archived dist artifacts unchanged.
 - Separate the written upper bound of 476 from the Lean proof of the exact dimension-four result. Check the two finite searches and compare all 18 printed Lean dependency reports in CI.

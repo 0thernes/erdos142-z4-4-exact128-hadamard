@@ -1,0 +1,36 @@
+{
+  "module": "Z4Cap128",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "core": [
+    "Z4Cap128.is4APFree_iff_fiber_diff",
+    "Z4Cap128.vp128_pairwise_compat",
+    "Z4Cap128.S128_is4APFree",
+    "Z4Cap128.S128_card_eq_128",
+    "Z4Cap128.avoids_nonzero_card_le_8",
+    "Z4Cap128.avoids_triangle_card_le_4",
+    "Z4Cap128.clebsch_indep_le_5",
+    "Z4Cap128.avoids_clebsch_basis_card_le_5",
+    "Z4Cap128.f2_4_card_ge_6_halfcube_dom",
+    "Z4Cap128.gl4_two_transitive",
+    "Z4Cap128.dfs13_init_false",
+    "Z4Cap128.no_13_halfcubes_on_1_to_13",
+    "Z4Cap128.alpha4_Z4_4_le_128",
+    "Z4Cap128.alpha4_Z4_4_exact_128",
+    "Z4Cap128.f2_identity_rank_le",
+    "Z4Cap128.hadamard_halfcube_bound",
+    "Z4Cap128.sq_succ_lt_two_pow",
+    "Z4Cap128.no_full_halfcube_n_ge_6"
+  ],
+  "challenge": [
+    "Z4Cap128.Challenge.is4APFree_iff_fiber_diff_target",
+    "Z4Cap128.Challenge.alpha4_Z4_4_exact_128_target",
+    "Z4Cap128.Challenge.hadamard_halfcube_bound_target",
+    "Z4Cap128.Challenge.no_full_halfcube_n_ge_6_target"
+  ],
+  "solutions": [
+    "Z4Cap128.Challenge.is4APFree_iff_fiber_diff_target",
+    "Z4Cap128.Challenge.alpha4_Z4_4_exact_128_target",
+    "Z4Cap128.Challenge.hadamard_halfcube_bound_target",
+    "Z4Cap128.Challenge.no_full_halfcube_n_ge_6_target"
+  ]
+}

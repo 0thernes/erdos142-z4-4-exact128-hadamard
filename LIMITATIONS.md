@@ -1,10 +1,11 @@
-# Honest Verification Boundaries & Limitations — `Z4Cap128`
+# What the checks establish
 
-- Erdős Problem #142 itself remains OPEN; this package closes alpha_4((Z/4Z)^4) = 128 and half-cube structure in (Z/4Z)^n rather than asymptotic bounds on r_k(N) over Z.
-- The current Lean replay covers the 18 named statements. The additional Rust kernel receipt applies to the historical edition.
-- The written dimension-five argument uses two small searches and explicit incidence counts. The 13-half-cube SAT check concerns dimension four. The earlier 80.40-second SAT observation in dimension five is historical and is not needed for the present proof.
-- The archived PDF and submission tarball give the old wording of Theorem 2.1. Use [the corrected paper](paper/main.pdf) for the four-distinct-term hypothesis and dimension-five upper bound.
-- Preprint status: not peer reviewed.
+The core Lean result gives the exact value 128 in dimension four and a rank bound for compatible half-cubes. The exact maximum in dimension five and Erdős #142 remain outside that result.
 
-## AI-Assistance Disclosure
-AI-assisted mathematical exploration, Lean 4 proof engineering, and AMS-LaTeX typesetting were performed under the direction and verification oversight of the author (Alexander Stephen Donahue). All formal theorems are independently machine-checked by Lean 4.35.0, fresh-kernel `leanchecker`, Rust kernel `nanoda_bin`, and independent non-Lean oracles.
+The dimension-five upper bound of 458 combines a written geometric argument, finite computations and formal numerical lemmas. The Lean row model assumes constraints supplied by the paper. The 458-point profile in that model gives no construction. Both search implementations share the geometric reduction to seven omitted points and the anchored bound of 11. Checking a DRAT proof establishes unsatisfiability of its encoded formula. The correctness of the encoding still requires the argument in Section 5.2.
+
+For the 424-point lower bound, the Lean computation uses five-bit integers and the paper identifies their bits with binary coordinates. A direct group enumeration gives a second check.
+
+Use paper/main.pdf and its exact commit for this working edition. The archived dist files contain the old condition on the step. The Rust kernel receipt and the older timestamps apply only to historical inputs. The preprint has no claim of peer review, priority or independent certification.
+
+AI assistance was used for the mathematics, implementation, verification and exposition.

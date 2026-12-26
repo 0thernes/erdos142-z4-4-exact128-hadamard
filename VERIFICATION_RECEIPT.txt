@@ -1,6 +1,7 @@
+Historical verification log. Machine paths removed in the working edition.
 === MULTI-KERNEL VERIFICATION RECEIPT: Z4Cap128 ===
-Package: L:\Erdos 142\04_Research_Campaigns\10_HighStrangeness_Frontier\05_z4_4_exact128_and_hadamard_collapse
-Toolchain: Lean 4.35.0 (C:\Users\Alexa\.elan\toolchains\leanprover--lean4---v4.35.0\bin)
+Package: Z4Cap128
+Toolchain: Lean 4.35.0
 [PASS] VerifyAxioms (-DwarningAsError=true): exit=0 (0.93s)
 'Z4Cap128.is4APFree_iff_fiber_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Z4Cap128.vp128_pairwise_compat' depends on axioms: [propext]

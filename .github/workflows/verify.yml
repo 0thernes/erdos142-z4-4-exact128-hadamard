@@ -12,10 +12,20 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check tracked file coverage and SHA-256 before building
+        shell: bash
+        run: |
+          set -euo pipefail
+          git ls-files -z -- ':!MANIFEST.sha256' ':!MANIFEST.sha256.tsr' | LC_ALL=C sort -z | xargs -0 -r sha256sum -- > "$RUNNER_TEMP/tracked.sha256"
+          sha256sum -c MANIFEST.sha256
+          python3 -I -B scripts/stamp_timestamps.py --verify
+          diff -u MANIFEST.sha256 "$RUNNER_TEMP/tracked.sha256"
 
       - name: Install elan and Lean 4.35.0
         run: |
@@ -37,6 +47,11 @@ jobs:
         run: |
           set -euo pipefail
           python3 -I -B scripts/verify_fiber_bound.py
+          python3 -I -B -O scripts/verify_458.py
+          lake env lean -DwarningAsError=true FiveCensus.lean > "$RUNNER_TEMP/census.txt"
+          python3 -I -B -O scripts/verify_424.py
+          lake env lean -DwarningAsError=true FiveWitness.lean >> "$RUNNER_TEMP/census.txt"
+          diff -u census-axioms.txt "$RUNNER_TEMP/census.txt"
           if python3 -I -B -O scripts/verify_z4_cap128_oracle.py 2>"$RUNNER_TEMP/guard.txt"; then
             echo "Oracle accepted disabled assertions"
             exit 1
@@ -62,6 +77,21 @@ jobs:
           print("Hygiene check passed: zero sorry/admit/native_decide/custom axiom.")
           PY
 
-      - name: Verify SHA-256 cryptographic manifest
+      - name: Check the finite computations and require verified DRAT proofs
+        shell: bash
         run: |
-          sha256sum -c CHECKSUMS.sha256
+          set -euo pipefail
+          export CADICAL="$(lean --print-prefix)/bin/cadical"
+          test -x "$CADICAL"
+          export DRAT_TRIM="$RUNNER_TEMP/drat-trim"
+          src="$RUNNER_TEMP/drat-trim.c"
+          curl --fail --silent --show-error --location --retry 3 \
+            'https://raw.githubusercontent.com/marijnheule/drat-trim/2e3b2dc0ecf938addbd779d42877b6ed69d9a985/drat-trim.c' -o "$src"
+          echo "d834b649f437e091597f5347f259b9f681087f89ca0844d0cee250a1a1a0c2ee  $src" | sha256sum -c -
+          cc -O2 "$src" -o "$DRAT_TRIM"
+          python3 -I -B scripts/test_verdict.py
+          python3 -I -B scripts/verify_z4_cap128_oracle.py
+          python3 -I -B -O scripts/verify_85_drat.py
+
+      - name: Check the challenge types, dependency inventory and rejection controls
+        run: python3 -I -B -O scripts/verify_proofs.py

@@ -24,16 +24,15 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\F}{\mathbb{F}}
 
-\title[Exact Closure $\alpha_4((\mathbb{Z}/4\mathbb{Z})^4)=128$ and Hadamard Half-Cube Collapse]{%
-Exact Closure of $\alpha_4((\mathbb{Z}/4\mathbb{Z})^4) = 128$ via Clebsch Rigidity and\\
-Universal Hadamard-Rank Half-Cube Collapse for All $n \ge 6$}
+\title[Four distinct terms in powers of $\Z/4\Z$]{Four distinct terms in powers of $\Z/4\Z$:\\
+bounds in dimensions four and five}
 
 \author{Alexander Stephen Donahue}
 \address{Independent Researcher, Spokane, Washington, USA}
-\hypersetup{pdftitle={Four distinct terms in powers of Z/4Z and the Hadamard rank bound},pdfauthor={Alexander Stephen Donahue}}
+\hypersetup{pdftitle={Four distinct terms in powers of Z/4Z: bounds in dimensions four and five},pdfauthor={Alexander Stephen Donahue}}
 \urladdr{https://orcid.org/0009-0006-8168-9648}
 
-\date{December 15, 2026. Revised December 20, 2026}
+\date{December 15, 2026. Revised December 26, 2026}
 
 \subjclass[2020]{Primary 11B25; Secondary 05B25, 05D05, 15A03, 68V20}
 \keywords{Erd\H{o}s Problem \#142, four-term arithmetic progressions, cyclic groups $(\mathbb{Z}/4\mathbb{Z})^n$, Clebsch graph, Hadamard matrix rank, Lean 4 formalization}
@@ -41,64 +40,43 @@ Universal Hadamard-Rank Half-Cube Collapse for All $n \ge 6$}
 \begin{document}
 
 \begin{abstract}
-We resolve Anomaly~\#17 of the finite-group frontier surrounding Erd\H{o}s Problem~\#142 in a
-standalone, zero-Mathlib Lean~4.35.0 formalization (\texttt{Z4Cap128}), closing the exact
-$4$-AP-free cap size of $(\Z/4\Z)^4$ completely inside the Lean kernel and proving a universal
-algebraic obstruction to full half-density half-cube caps in all dimensions $n \ge 6$:
-\begin{enumerate}
-  \item \textbf{Exact Fiber-Difference Equivalence (Theorem~\ref{thm:fiber}):}
-  Writing each $x \in (\Z/4\Z)^n$ uniquely as $x = p + 2q$ with parity bit $p \in \F_2^n$ and
-  high bit $q \in \F_2^n$, a subset $S \subseteq (\Z/4\Z)^n$ is $4$-AP-free if and only if for
-  every distinct pair $p_1 \neq p_2 \in \F_2^n$, the parity difference $p_1 \oplus p_2$ does not
-  belong to both fiber difference sets $D(F_{p_1})$ and $D(F_{p_2})$
-  (\texttt{is4APFree\_iff\_fiber\_diff}).
-
-  \item \textbf{Exact Closure $\alpha_4((\Z/4\Z)^4) = 128$ (Theorem~\ref{thm:exact128}):}
-  We construct an explicit $128$-element $4$-AP-free subset $S_{128} \subseteq (\Z/4\Z)^4$
-  built from $16$ pairwise compatible half-cube fibers of size~$8$, attaining exact half density
-  $4^4/2 = 128$. Combining a
-  kernel-proved \emph{Clebsch Graph Rigidity} theorem in $\F_2^4$
-  (every subset $A \subseteq \F_2^4$ of size $|A| \ge 6$ avoiding a set $B$ of nonzero differences
-  admits a single separating normal $v \in \F_2^4 \setminus \{0\}$ with $\langle v, d \rangle = 1$
-  for all $d \in B$), explicit $\mathrm{GL}(4,\F_2)$ $2$-transitivity, and a pure-kernel
-  list-based forward-checking search ruling out $13$ compatible half-cube normals on
-  $\{1,\dots,13\}$, we prove $\alpha_4((\Z/4\Z)^4) = 128$ completely inside Lean~4
-  (\texttt{alpha4\_Z4\_4\_exact\_128}).
-
-  \item \textbf{Universal Hadamard-Rank Half-Cube Collapse (Theorem~\ref{thm:hadamard}):}
-  For \emph{every} $n \ge 1$, any $m$ pairwise $4$-AP-compatible half-cube fibers
-  $(p_i, v_i)_{i=1}^m$ in $(\Z/4\Z)^n$ yield an $\F_2$-identity matrix
-  $I_m = A \odot A^{\mathsf{T}}$ of Hadamard product rank at most $(n+1)^2$, proving
-  $m \le (n+1)^2$ unconditionally inside Lean~4
-  (\texttt{hadamard\_halfcube\_bound}). Since $(n+1)^2 < 2^n$ for every $n \ge 6$, no full
-  $2^n$-half-cube configuration of exact half density $4^n/2$ exists in $(\Z/4\Z)^n$ for any
-  $n \ge 6$ (\texttt{no\_full\_halfcube\_n\_ge\_6}). The separate argument in
-  Corollary~\ref{cor:five} bounds the five-dimensional cap size by $476$,
-  excluding a half-density cap of size $512$.
-\end{enumerate}
-
-\noindent\textbf{Status notice.} Preprint (not peer reviewed). Erd\H{o}s Problem~\#142 remains
-\emph{open}. We study finite groups and require four pairwise distinct terms.
+We study subsets of $(\Z/4\Z)^n$ that contain no arithmetic progression
+with four pairwise distinct terms. In dimension five we obtain
+\[
+ 424\le\alpha_4((\Z/4\Z)^5)\le458.
+\]
+The lower bound comes from explicit fibers. The upper bound follows by
+counting missing differences. A finite search rules out
+$25$ compatible normal vectors at distinct parity indices. An incidence
+argument treats a fiber larger than half the parity space.
+We give reproducible searches and formalize the numerical part in Lean.
+The reduction from arbitrary sets to the numerical hypotheses is a written
+argument. In dimension four we give a Lean proof of the known exact value
+$128$ of Elsholtz and Pach. A separate rank argument bounds a compatible
+family of half-cubes in dimension $n$ by $(n+1)^2$.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}\label{sec:intro}
 
-A central theme in finite-group additive combinatorics inspired by Erd\H{o}s
-Problem~\#142~\cite{Erdos1974} and the cap-set breakthroughs of Croot--Lev--Pach~\cite{CLP2017}
-and Ellenberg--Gijswijt~\cite{EG2017} is determining the maximum size $\alpha_k(G)$ of a subset
-$S \subseteq G$ containing no nontrivial $k$-term arithmetic progression ($k$-AP). While
-$3$-APs in $(\Z/3\Z)^n$ and $(\Z/4\Z)^n$ have attracted intensive study via the polynomial method
-and slice rank~\cite{Pach2017}, the exact $4$-AP cap problem in $(\Z/4\Z)^n$ exhibits a
-strikingly different arithmetic mechanism driven by $2$-adic carry interaction between parity bits
-and high bits.
+For a finite abelian group $G$, let $\alpha_k(G)$ be the largest size of a
+subset containing no progression of $k$ distinct terms. Three-term results
+in powers of cyclic groups include those of Croot, Lev and Pach~\cite{CLP2017}
+and Ellenberg and Gijswijt~\cite{EG2017}. We consider four terms in a group
+of exponent four. Here the step must have order four. Parity divides the
+four terms into two pairs, giving a useful criterion in terms of binary
+difference sets.
 
-Elsholtz and Pach~\cite[Lemma~5.2 and Theorem~3.5]{EP2019} gave the fiber criterion
-and determined $\alpha_4((\Z/4\Z)^4)=128$. Here we verify this value
-completely inside the Lean~4.35.0 kernel and prove that the
-half-cube architecture collapses algebraically at $n \ge 6$ via an explicit $\F_2$ Hadamard-rank
-obstruction.
+Elsholtz and Pach~\cite[Lemma~5.2 and Theorem~3.5]{EP2019} gave this
+criterion and proved $\alpha_4((\Z/4\Z)^4)=128$. Sections~2--4 give a
+formal verification of that value. Section~5 studies the rank obstruction,
+the contributed bound $476$ and the refinement to $458$ in dimension five.
+The last number is an upper bound. We do not establish its attainability
+by a progression-free set. For the asymptotic problem, Karam~\cite{Karam2026}
+obtains $\alpha_4((\Z/4\Z)^n)\le 3e^{-n/200}4^n$. This exponential
+estimate is stronger for large $n$, but at $n=5$ its right side exceeds
+the size of the ambient group.
 
 \section{Exact \texorpdfstring{$2$}{2}-Adic Fiber-Difference Characterization}\label{sec:fiber}
 
@@ -119,7 +97,7 @@ $p_1 \neq p_2 \in \F_2^n$,
 \]
 \end{theorem}
 
-\begin{proof}[Proof idea]
+\begin{proof}
 Let $(a, a+d, a+2d, a+3d)$ be any $4$-AP in $(\Z/4\Z)^n$ with $2d \neq 0$.
 This condition is necessary because $d=2$ in $\Z/4\Z$ gives $(0,2,0,2)$
 inside $\{0,2\}$, which has only one nonempty parity fiber. Note that
@@ -154,7 +132,7 @@ $\langle v(p), p_1 \oplus p_2 \rangle = 1$.
 
 \subsection{The Explicit \texorpdfstring{$128$}{128}-Element Half-Cube Cap}
 Identifying $p \in \F_2^4$ with integers $0, 1, \dots, 15$ via binary encoding, define the
-$16$ nonzero normal vectors $v_{128}(p) \in \{1, \dots, 15\}$ by Table~\ref{tab:vp128} and set
+$16$ indexed nonzero normals $v_{128}(p) \in \{1, \dots, 15\}$ by Table~\ref{tab:vp128} and set
 \[
   S_{128} := \bigl\{ p + 2q \in (\Z/4\Z)^4 : \langle v_{128}(p), q \rangle_{\F_2} = 0 \bigr\}.
 \]
@@ -181,7 +159,7 @@ establishing $|S_{128}| = 128$ and $\alpha_4((\Z/4\Z)^4) \ge 128$.
 
 \subsection{Clebsch Graph Rigidity in \texorpdfstring{$\F_2^4$}{F2\textasciicircum 4}}
 To prove the matching upper bound $\alpha_4((\Z/4\Z)^4) \le 128$ without brute-forcing $2^{256}$
-subsets, we classify the exact Pareto frontier of difference-avoiding subsets $A \subseteq \F_2^4$.
+subsets, we study difference-avoiding subsets $A \subseteq \F_2^4$.
 
 \begin{lemma}[Involution Pairing and Triangle Bounds]\label{lem:pair_tri}
 (\id{avoids_nonzero_card_le_8}, \id{avoids_triangle_card_le_4}) Let $A \subseteq \F_2^4$.
@@ -219,9 +197,9 @@ forcing $|A| \le 5$ by Lemma~\ref{lem:clebsch}). Since $|A| \ge 6$, only the bip
 case survives.
 \end{proof}
 
-\section{Exact Closure \texorpdfstring{$\alpha_4((\Z/4\Z)^4) = 128$}{alpha4((Z/4Z)\textasciicircum 4) = 128}}\label{sec:exact128}
+\section{Exact value \texorpdfstring{$\alpha_4((\Z/4\Z)^4) = 128$}{alpha4((Z/4Z)\textasciicircum 4) = 128}}\label{sec:exact128}
 
-\begin{theorem}[Exact Closure of $\alpha_4((\Z/4\Z)^4)$]\label{thm:exact128}
+\begin{theorem}[Exact value of $\alpha_4((\Z/4\Z)^4)$]\label{thm:exact128}
 (\id{alpha4_Z4_4_exact_128})
 $\alpha_4((\Z/4\Z)^4) = 128$. Specifically, $S_{128}$ is a $4$-AP-free subset of $(\Z/4\Z)^4$ of
 size~$128$, and every $4$-AP-free subset $S \subseteq (\Z/4\Z)^4$ satisfies $|S| \le 128$.
@@ -244,9 +222,11 @@ let $S \subseteq (\Z/4\Z)^4$ be any $4$-AP-free subset.
     |S| \le |F_0| + 3 \cdot 5 + 12 \cdot 8 \le 16 + 15 + 96 = 127 < 128.
   \]
   Otherwise, at most $2$ nonzero fibers are light, so at least $13$ nonzero fibers are heavy.
-  Using explicit $\mathrm{GL}(4,\F_2)$ $2$-transitivity (\texttt{gl4\_two\_transitive}), apply an
-  invertible linear transformation $T \in \mathrm{GL}(4, \F_2)$ mapping the at most $2$ light
-  nonzero parity indices into $\{14, 15\}$. Then all $13$ pulled-back fibers at
+  Using explicit $2$-transitivity of $\mathrm{GL}(4,\F_2)$ on nonzero vectors (\texttt{gl4\_two\_transitive}), apply an
+  invertible linear transformation $T \in \mathrm{GL}(4, \F_2)$ sending
+  $\{14,15\}$ onto a pair containing all light nonzero indices. If necessary,
+  extend the light set to a pair using other nonzero indices.
+  Then all $13$ pulled-back fibers at
   $q \in \{1, \dots, 13\}$ are heavy ($|F_{T(q)}| \ge 6$). By Theorem~\ref{thm:clebsch_dom} and
   adjoint transport $v'(q) := T^{\mathsf{T}} v(T(q))$, there exist $13$ nonzero normal vectors
   $v'(1), \dots, v'(13) \in \F_2^4 \setminus \{0\}$ satisfying:
@@ -261,11 +241,11 @@ let $S \subseteq (\Z/4\Z)^4$ be any $4$-AP-free subset.
 \end{itemize}
 \end{proof}
 
-\section{Universal Hadamard-Rank Half-Cube Collapse}\label{sec:hadamard}
+\section{A rank bound for compatible half-cubes}\label{sec:hadamard}
 
 Does the exact half-density half-cube construction ($|S| = 4^n / 2$) persist in higher dimensions
-$(\Z/4\Z)^n$? The following algebraic rank theorem proves that half-cube caps hit a sharp
-quadratic ceiling $(n+1)^2$ for \emph{all} $n \ge 1$ and collapse completely for all $n \ge 6$.
+$(\Z/4\Z)^n$? The following algebraic rank theorem proves that half-cube caps have a
+quadratic upper bound $(n+1)^2$ for \emph{all} $n \ge 1$ and cannot fill every parity class for $n \ge 6$.
 
 \begin{definition}
 A collection of $m$ half-cube fibers $(p_i, v_i)_{i=1}^m$ in $(\Z/4\Z)^n$ ($p_i, v_i \in \F_2^n$)
@@ -273,7 +253,7 @@ is \emph{pairwise $4$-AP-compatible} (\texttt{HalfCubeCompatible}) if for all $i
 $\langle v_i, p_i \oplus p_j \rangle_{\F_2} = 1$ or $\langle v_j, p_i \oplus p_j \rangle_{\F_2} = 1$.
 \end{definition}
 
-\begin{theorem}[Universal Hadamard-Rank Half-Cube Collapse]\label{thm:hadamard}
+\begin{theorem}[A rank bound for compatible half-cubes]\label{thm:hadamard}
 (\id{hadamard_halfcube_bound})
 For every $n \ge 1$ and every pairwise $4$-AP-compatible family $(p_i, v_i)_{i=1}^m$ in
 $(\Z/4\Z)^n$,
@@ -304,16 +284,21 @@ factorization $I_m = U^{\mathsf{T}} W$ of inner dimension $r^2 = (n+1)^2$. In Le
 so finite pigeonhole (\texttt{fin\_inj\_le}) forces $2^m \le 2^{(n+1)^2}$, hence $m \le (n+1)^2$.
 \end{proof}
 
-\begin{corollary}[Sharp Collapse for All $n \ge 6$]\label{cor:collapse6}
+\begin{corollary}[Rank obstruction for $n \ge 6$]\label{cor:collapse6}
 (\id{no_full_halfcube_n_ge_6})
 For every $n \ge 6$, $(n+1)^2 < 2^n$, and consequently $(\Z/4\Z)^n$ admits no full
 $2^n$-half-cube $4$-AP-free subset of density $1/2$.
 \end{corollary}
 
+For $n<4$, restrict the dimension-four family to an $n$-dimensional
+coordinate space and restrict the normals to that space. Any normal
+that becomes zero may be replaced by an arbitrary nonzero normal,
+since its partner already witnesses compatibility for each such pair.
+
 \begin{table}[htbp]
 \centering
 \small
-\caption{Exact dimensional transition of full half-density ($2^n$ half-cubes) caps in $(\Z/4\Z)^n$.}
+\caption{Existence of full half-density ($2^n$ half-cubes) caps in $(\Z/4\Z)^n$.}
 \label{tab:dim_collapse}
 \begin{tabular}{@{}ccccc@{}}
 \toprule
@@ -323,7 +308,7 @@ $n = 1$ & $2$ & $4$ & Yes (size $2$) & Trivial \\
 $n = 2$ & $4$ & $9$ & Yes (size $8$) & Elementary \\
 $n = 3$ & $8$ & $16$ & Yes (size $32$) & Elementary \\
 $n = 4$ & $16$ & $25$ & \textbf{Yes ($\alpha_4 = 128$)} & \textbf{Lean~4} (\id{alpha4_Z4_4_exact_128}) \\
-$n = 5$ & $32$ & $36$ & \textbf{No} ($476<512$) & Corollary~\ref{cor:five} and finite search \\
+$n = 5$ & $32$ & $36$ & \textbf{No} ($458<512$) & Theorem~\ref{thm:458} and finite search \\
 $n \ge 6$ & $2^n$ & $(n+1)^2 < 2^n$ & \textbf{No (all $n \ge 6$)} & \textbf{Lean~4} (\id{no_full_halfcube_n_ge_6}) \\
 \bottomrule
 \end{tabular}
@@ -405,47 +390,173 @@ affine plane lying in exactly seven hyperplanes, giving at most
 $7\binom53$ incidences, a contradiction. Thus $|S|\le26\cdot16+6\cdot10=476$.
 \end{proof}
 
-\section{Lean~4 Verification Architecture and Independent Oracles}\label{sec:verify}
+\subsection{A refinement in dimension five}
 
-The formalization compiles cleanly in standalone, zero-Mathlib Lean~4.35.0
-(\texttt{Z4Cap128}, spanning \texttt{FiberChar}, \texttt{Witness128},
-\texttt{ClebschRigidity}, \texttt{Upper128}, and \texttt{HadamardCollapse}) with zero
-\texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}, and zero custom axioms.
-All $18$ audited theorems in \id{Z4Cap128/VerifyAxioms.lean} depend strictly on subsets of the
-standard Lean axioms: $2$ (\id{vp128_pairwise_compat}, \id{dfs13_init_false}) depend only on
-\texttt{[propext]}; $6$ (including \id{S128_card_eq_128}, \id{clebsch_indep_le_5},
-\id{no_13_halfcubes_on_1_to_13}, and \id{sq_succ_lt_two_pow}) depend only on
-\texttt{[propext, Quot.sound]}; and the remaining $10$ depend on
-\texttt{[propext, Classical.choice, Quot.sound]}. Independent re-verification passes via
-\texttt{leanchecker --fresh Z4Cap128}, the Rust kernel \texttt{nanoda\_bin~0.4.19} via
-\texttt{leanexport}, and a live negative tamper test.
+\begin{theorem}\label{thm:458}
+A subset of $(\Z/4\Z)^5$ containing no four distinct terms in arithmetic
+progression has at most $458$ points.
+\end{theorem}
 
-Our independent Python oracle (\id{scripts/verify_z4_cap128_oracle.py}) further confirms:
-\begin{enumerate}
-  \item $|S_{128}| = 128$ with $0$ violations across all $61{,}440$ ordered ($7{,}680$ unordered)
-  $4$-APs in $(\Z/4\Z)^4$;
-  \item Exhaustive scan of all $65{,}536$ subsets of $\F_2^4$ matching the exact Pareto frontier
-  $\{16:1,\, 8:15,\, 5:168,\, 4:35,\, 2:15,\, 1:1\}$;
-  \item a CaDiCaL refutation and \texttt{drat-trim} check for the
-  $13$-half-cube obstruction in dimension four. The separate program
-  \id{scripts/verify_fiber_bound.py} checks the searches and incidences
-  in Corollary~\ref{cor:five}.
-\end{enumerate}
+\begin{proof}
+The following argument sharpens the preceding bound of $476$. Its additional
+finite checks are in \id{scripts/verify_458.py}, outside the Lean proof.
+Write $V=\F_2^5$ and $B_p=V\setminus(D(F_p)\cup\{0\})$. Call $p$
+\emph{separable} if some $v_p\ne0$ satisfies $v_p\cdot d=1$ on $B_p$.
+This includes $B_p=\varnothing$. Fix one such normal for each separable
+index. The fiber criterion makes the chosen normals pairwise compatible.
+In particular, for distinct separable indices $p,q$, at most one of
+$p\in H_q$ and $q\in H_p$ can hold, where $H_p=p+\ker v_p$.
 
-\section{Honest Verification Boundaries and Disclosures}\label{sec:boundaries}
+\emph{Number of separable indices.}
+At most $24$ indices are separable. Indeed, suppose we retain $25$ of
+them and call the other seven indices holes. As in the proof of
+Corollary~\ref{cor:five}, the other retained points in $H_p$, translated
+by $p$, carry anchored normals in $\F_2^4$. Hence $H_p$ contains at least
+four holes. If there are exactly four, they cannot translate to a basis:
+the additional anchored search on the nonzero vectors excluding
+$\{1,2,4,8\}$ has no solution.
 
-\begin{itemize}
-  \item \textbf{Open problem status:} Erd\H{o}s Problem~\#142 remains \emph{open}. This work
-  establishes exact finite-group structure in $(\Z/4\Z)^n$ and does not resolve asymptotic
-  density bounds for $r_k(N)$ over $\Z$.
-  \item The Lean verification covers the $18$ named statements, including
-  $\alpha_4((\Z/4\Z)^4)=128$ and the bound $m\le(n+1)^2$.
-  The archived secondary kernel receipt describes its own revision.
-  The dimension-five bound uses a written proof and Python computations.
-  \item \textbf{AI-assistance disclosure:} AI-assisted mathematical exploration, Lean~4 proof
-  engineering, and AMS-\LaTeX{} typesetting were carried out under the direction and verification
-  oversight of the author. The checked declarations are listed in the repository.
-\end{itemize}
+The affine dimension $r$ of the holes is $3$, $4$ or $5$. By an affine
+change of coordinates they lie in the first $r$ coordinates and include
+$0,e_1,\dots,e_r$. Choosing the remaining $6-r$ holes gives
+$\binom{2^r-r-1}{6-r}$ cases, respectively $4,55,26$.
+For each case the verifier lists all eligible hyperplanes at each retained
+point. It branches over every choice for a point with the fewest options,
+deleting at $q$ precisely the choices which would give mutual containment
+with the chosen plane. Fewer distinct options in total than remaining
+points also rules out completion, since equal planes give mutual containment.
+None of the $85$ cases admits an assignment.
+
+A second check (\id{scripts/verify_85_drat.py}) omits the basis
+test. At each point it requires at least one normal whose plane contains
+at most $11$ other retained points. One Boolean per unordered pair
+specifies an orientation. Selecting a normal at $p$ forces $p\to q$
+for all other retained $q\in H_p$. A compatible family extends to such
+an orientation, with unused edges oriented arbitrarily. Conversely one
+can choose any selected normal at each point, since mutual containment
+would force both orientations of one edge. CaDiCaL generates one
+refutation per case and \texttt{drat-trim} checks each refutation.
+
+If a fiber has size above $16$, translate its index to zero. Every other
+separable point $q$ has $v_q\cdot q=1$. The same hyperplane count, now applied to all such separable indices,
+gives at most $22$ such points. Equality would leave nine other nonzero
+points. Each linear hyperplane contains $k\ge4$ of these nine, since at most
+$11$ anchored points lie in it. Over the $31$ hyperplanes,
+$\sum k=9\cdot15=135$ and $\sum k^2=135+9\cdot8\cdot7=639$ by counting
+points and ordered pairs. Thus $\sum(k-4)=11$ and $\sum(k-4)^2=55$.
+As $0\le k-4\le5$, equality forces each $k-4$ to be $0$ or $5$, contrary
+to their sum. There are at most $21$ other separable points.
+
+\emph{Missing directions.}
+Each nonseparable fiber has size at most $10$ by the circuit argument
+above. At sizes $9$ and $10$ its shortest odd circuit must have length
+five. In coordinates on the circuit span, the two cosets give sets $A,B$
+avoiding the steps $\{1,2,4,8,15\}$, of sizes $5$ and $4$ or $5$.
+There are $120$ admissible four-sets and $16$ five-sets. In the $1920$
+and $256$ respective pairs the minimum of
+$|D(A)\cup D(B)|+|A+B|$ is $22$ in both cases. These are the two
+coset contributions to $|D(F_p)|$, so $|B_p|\le10$.
+At size $s\le8$ we use $|B_p|\le32-s$ by translating the fiber into
+its difference set when nonempty.
+
+Let $l$ count nonseparable indices, $t$ count those of size at most $8$,
+and $u$ be the sum of $8-s$ over these $t$ fibers.
+Put $\delta=1$ if some fiber exceeds $16$ and $0$ otherwise.
+Such a fiber is unique, with no missing directions. Each other separable
+index misses at most $16$. Each pair of indices requires a missing
+direction at one endpoint, and different pairs at that endpoint require
+different directions. Consequently
+\[
+ 496=\binom{32}{2}\le\sum_p |B_p|
+ \le16(32-l-\delta)+10l+14t+u,\qquad
+ |S|\le512+16\delta-6l-2t-u .
+\]
+For $\delta=0$ we have $l\ge8$, whence $14t+u\ge32$. If $2t+u\le5$,
+then $t\le2$ and $14t+u\le29$, impossible. Thus $|S|\le512-48-6=458$.
+For $\delta=1$ we have $l\ge10$, so $14t+u\ge60$. If $2t+u\le9$,
+then $t\le4$ and $14t+u\le57$. Hence $|S|\le528-60-10=458$ as well.
+\end{proof}
+
+\begin{remark}
+The number $458$ is optimal for the final numerical inequalities alone.
+Take $24$ rows of (size, missing count) $(16,16)$, five of $(10,10)$
+and three of $(8,24)$. The totals are $458$ and $506$. These rows need
+not come from mutually compatible fibers. A smaller bound would require
+an additional restriction.
+\end{remark}
+
+\subsection{An explicit lower bound}
+\begin{proposition}
+There is a $424$-point set in $(\Z/4\Z)^5$ with no four distinct terms in
+arithmetic progression.
+\end{proposition}
+\begin{proof}
+In binary coordinates put $U=\{0,\dots,7\}\subset\F_2^5$.
+Let $F_p=v_p^\perp$ for $p\notin U$ and $F_p=U\cap v_p^\perp$
+for $p\in U$, using the following list in order from $p=0$ to $31$:
+\[
+\begin{array}{rrrrrrrrrrrrrrrr}
+0&1&7&2&5&6&3&4&1&16&2&7&22&21&4&19\\
+11&28&13&14&31&26&8&25&27&12&29&30&15&10&24&9 .
+\end{array}
+\]
+Finally enlarge $F_1$ by adding $\{9,11,13,15\}$. The eight resulting
+points form the subspace spanned by $2,4,9$. Here the integers encode binary vectors and addition is bitwise exclusive or.
+The total size is $2\cdot8+6\cdot4+24\cdot16=424$.
+For a pair with exactly one index in $U$, the index difference
+is outside $U$, so the fiber at the index in $U$ misses it except
+possibly for the four new differences at $1$. For these, $d=9,11,13,15$,
+substitution gives $v_{1\oplus d}\cdot d=1$, as required.
+Within $U$ enlargement leaves all differences in $U$ unchanged.
+Within each class, direct substitution gives $v_p\cdot(p+q)=1$ or
+$v_q\cdot(p+q)=1$ whenever $p\ne q$. The fiber criterion applies.
+The script \id{scripts/verify_424.py} checks all $496$ pairs and also
+tests all $1{,}015{,}808$ ordered progressions with distinct terms.
+\end{proof}
+
+\section{Formal statements and independent checks}\label{sec:verify}
+
+The standalone Lean~4.35.0 library \id{Z4Cap128} uses no Mathlib.
+Of the $18$ theorems in \id{Z4Cap128/VerifyAxioms.lean}, two depend
+only on \texttt{propext}, six also use \texttt{Quot.sound}, and ten
+add \texttt{Classical.choice}. The replay runs
+\texttt{leanchecker --fresh Z4Cap128} and checks all four solutions
+against the full quantified challenge types.
+
+The file \id{FiveWitness.lean} checks the $424$-point list.
+In the binary encoding the low five bits specify the parity index and
+the next five bits specify the high vector. The function \id{member}
+implements the displayed fibers, including the four extra points.
+For a nonzero parity difference $d$, \id{occurs} tests whether some
+$q$ and $q\oplus d$ both belong to the row. The kernel checks the
+dimensions, total weight and absence of a simultaneous difference.
+The identification with vector coordinates uses this written encoding.
+
+A separate Lean file, \id{FiveCensus.lean}, proves the moment contradiction
+and the last integer optimization in Theorem~\ref{thm:458}. In its notation
+a row is a separable fiber of size at most $16$, the exceptional fiber,
+a nonseparable fiber of size $9$ or $10$, or a smaller nonseparable fiber.
+The row types allow weaker inequalities than these descriptions.
+Writing $h=32-l-\delta$, the lemma \id{budget} bounds
+$|S|+2t$ by $320+6h+22\delta$ and
+$|S|+\sum_p |B_p|$ by $640+12h+12\delta+12t$.
+The lemma \id{profile_bound} assumes the covering inequality, row
+bounds and limits on $h$. The lemma \id{moment} uses the stated
+incidence identities. The formal proofs do not derive these hypotheses
+from a set $S$. The enumeration and the geometric argument supply them.
+
+The independent oracle \id{scripts/verify_z4_cap128_oracle.py} checks
+all $61{,}440$ ordered progressions against $S_{128}$ and enumerates
+all $65{,}536$ subsets of $\F_2^4$. CaDiCaL and \texttt{drat-trim}
+check the $13$-normal obstruction in dimension four.
+
+\section{Scope and disclosures}
+This finite-group analysis leaves the integer problem Erd\H{o}s~\#142
+unresolved. The dimension-five upper bound uses the written geometric
+reduction and finite checks in addition to the formal numerical lemmas.
+The historical secondary-kernel receipt applies to its original revision.
+AI assistance was used for exploration, implementation, verification and
+typesetting. This working paper makes no priority claim.
 
 \begin{thebibliography}{9}
 \bibitem{CLP2017}
@@ -463,16 +574,10 @@ C.~Elsholtz and P.~P.~Pach,
 \emph{Caps and progression-free sets in $\Z_m^n$},
 \href{https://arxiv.org/abs/1903.08266}{arXiv:1903.08266} (2019).
 
-\bibitem{Erdos1974}
-P.~Erd\H{o}s,
-\emph{Problems and results on combinatorial number theory},
-in \emph{A Survey of Combinatorial Theory}, North-Holland, Amsterdam, 1973, pp.~117--138;
-see also Erd\H{o}s Problems database, Problem~\#142.
-
-\bibitem{Pach2017}
-P.~P.~Pach,
-\emph{The cap set problem and the polynomial method},
-Notices Amer.\ Math.\ Soc.\ \textbf{64} (2017), no.~7, 738--742.
+\bibitem{Karam2026}
+T.~Karam, \emph{A rank on order-$4$ tensors and exponentially small
+density for subsets of $\Z_4^n$ without $4$-term progressions},
+\href{https://arxiv.org/abs/2612.27199}{arXiv:2612.27199} (2026).
 \end{thebibliography}
 
 \end{document}

@@ -1,0 +1,7 @@
+'Z4Cap128.Five.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.Five.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.Five.profile_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Z4Cap128.Five.profile_attained' depends on axioms: [propext]
+'Z4Cap128.FiveWitness.dimensions' does not depend on any axioms
+'Z4Cap128.FiveWitness.weight_eq' depends on axioms: [propext]
+'Z4Cap128.FiveWitness.difference_test' depends on axioms: [propext]

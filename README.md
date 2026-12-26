@@ -1,33 +1,26 @@
-# Exact Closure alpha_4((Z/4Z)^4) = 128 & Hadamard Half-Cube Collapse
+# Four distinct terms in powers of Z/4Z
 
-**Author:** Alexander Stephen Donahue (`0_0@0thernes.art`) — Independent Researcher, Spokane, Washington, USA  
-**ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **Repository:** [https://github.com/0thernes/erdos142-z4-4-exact128-hadamard](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard)  
-**Status:** Preprint (not peer reviewed). Erdős Problem #142 remains **OPEN**.  
-**Toolchain:** Standalone, zero-Mathlib **Lean 4.35.0** (`leanprover/lean4:v4.35.0`).  
-**Scope:** Anomaly #17 (High-Strangeness Frontier of Erdős Problem #142).
+Alexander Stephen Donahue · Independent Researcher, Spokane, Washington · [ORCID](https://orcid.org/0009-0006-8168-9648)
 
----
+[Working paper](paper/main.pdf) · [LaTeX](paper/main.tex) · [Replay](REPLICATION.md) · [Claims](CLAIMS.md) · [Scope](LIMITATIONS.md)
 
-## Revised paper and correction
+**December 26 working edition** · [SHA-256 inventory](MANIFEST.sha256) · [RFC 3161 token](MANIFEST.sha256.tsr) · [Earlier editions](dist/README.md)
 
-[Current six-page PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Reproduction](REPLICATION.md) · [Verification scope](CLAIMS.md)
+## Dimension five
 
-A four-term progression in this paper has four distinct terms. In powers of
-$\mathbb{Z}/4\mathbb{Z}$ this means $2d\ne0$. The earlier printed condition
-$d\ne0$ in Theorem 2.1 also admits $(0,2,0,2)$ modulo four. The Lean
-predicate already required a nonzero parity step.
+**424 ≤ α₄((ℤ/4ℤ)⁵) ≤ 458.** We study sets containing no arithmetic progression of four pairwise distinct terms. A [424-point construction](FiveWitness.lean) gives the lower bound. The upper bound is a computer-assisted argument with separate [Lean proofs of numerical lemmas](FiveCensus.lean). The exact maximum is undetermined here.
 
-[ahrazzle's contribution](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1)
-corrected the condition and added the density argument in Section 5.1.
-Corollary 5.5 gives the upper bound **476 in dimension five** by a written
-argument with [finite checks](scripts/verify_fiber_bound.py). The Lean results
-include the **exact value 128 in dimension four** and the Hadamard-rank bound.
-The dimension-five argument lies outside the 18 Lean reports.
+[ahrazzle’s contribution](https://github.com/0thernes/erdos142-z4-4-exact128-hadamard/pull/1) corrected the distinct-term condition and supplied the density argument giving 476. A nonzero step can have order two, as in (0,2,0,2). The correct condition is $2d\ne0$.
 
-Use the full Git commit for the revised paper. The PDF and submission source
-under [dist](dist) belong to the earlier edition and retain the old wording.
-The software citation records the archived version. No timestamp from that
-version authenticates this new edition.
+The refinement counts missing directions. Every pair of parity indices must be covered at one endpoint, requiring at least 496 incidences. The [recursive search](scripts/verify_458.py) rules out compatible assignments at 25 points in 85 normalized cases. A [separate SAT encoding](scripts/verify_85_drat.py) verifies 85 refutations without the extra basis test. The formal profile bound assumes the resulting inequalities. The paper gives the reduction from actual sets to these hypotheses.
+
+## Dimension four and the rank bound
+
+The exact maximum is **128**. [Elsholtz and Pach](https://arxiv.org/pdf/1903.08266) established this value in Theorem 3.5 and gave the fiber criterion in Lemma 5.2. The formalization checks both bounds in Lean 4.35.0 without Mathlib. The rank theorem limits a compatible family of half-cubes in dimension n to (n+1)².
+
+## How to cite this edition
+
+Use the full Git commit with the working paper. The software citation and VERSION refer to the 1.0.1 license release. The Lake package retains 1.0.0. The archived files under [dist](dist) predate the correction. Earlier timestamps and the secondary kernel receipt cover only their original inputs. This is a working preprint. The result concerns finite groups and leaves the integer problem Erdős #142 unresolved.
 
 ## Lean replay
 
@@ -58,16 +51,7 @@ Verbatim `#print axioms` output (`Z4Cap128/VerifyAxioms.lean`):
 'Z4Cap128.no_full_halfcube_n_ge_6' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-See the historical `VERIFICATION_RECEIPT.txt` for verbatim multi-kernel (`lean`, `leanchecker --fresh`, `nanoda_bin` Rust kernel, and live negative tamper test) logs.
-
----
-
-## Package Contents
-
-- **Lean 4.35.0 Library:** `Z4Cap128.lean` and `Z4Cap128/*.lean` (zero `sorry`, zero `native_decide`, zero custom axioms)
-- **Palomar v0.4 Targets:** `lean/Challenge.lean`, `lean/Solution.lean`, `formalization.yaml`, `comparator.json`, `STATEMENT_FIDELITY.md`
-- [Revised manuscript](paper/main.pdf) and [source](paper/main.tex) with the distinct-term correction. The historical dist files predate the revision.
-- **Build Standard v1.2.0 Metadata:** `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `LICENSE` (Apache-2.0), `LICENSE-DOCS` (CC-BY-4.0), `VERSION`, `CHANGELOG.md`, `CHECKSUMS.sha256`
+The audit above concerns the core library. [Replication](REPLICATION.md) also tests four solution types and the separate dimension-five lemmas.
 
 ## Licensing
 - Lean 4 code and scripts: **Apache-2.0** (`LICENSE`), Copyright 2026 Alexander Stephen Donahue.
